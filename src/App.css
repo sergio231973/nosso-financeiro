@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0f172a;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.card {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+  min-width: 320px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  color: #38bdf8;
+}
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.receita {
+  border-top: 5px solid #22c55e;
+}
+
+.despesa {
+  border-top: 5px solid #ef4444;
+}
+
+.saldo {
+  border-top: 5px solid #38bdf8;
+}
+
+.card h2 {
+  margin-top: 10px;
+  font-size: 28px;
+}
