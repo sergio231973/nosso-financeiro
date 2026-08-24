@@ -49,3 +49,51 @@ h1 {
   margin-top: 10px;
   font-size: 28px;
 }
+.formulario {
+  margin-top: 25px;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 200px;
+  margin-bottom: 15px;
+}
+
+.botoes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.topo h1 {
+  margin: 0;
+}
+
+.topo select {
+  margin-left: auto;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+``
