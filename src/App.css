@@ -5,6 +5,7 @@ body {
 }
 
 .container {
+  padding-top: 50px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -81,7 +82,9 @@ button:hover {
 }
 
 .topo {
+  position: relative;
   display: flex;
+  justify-content: center;
   align-items: center;
   margin-bottom: 20px;
 }
@@ -95,5 +98,44 @@ button:hover {
   padding: 10px;
   border-radius: 8px;
   font-weight: bold;
+  min-width: 220px;
 }
-``
+
+.menu-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+
+  z-index: 1000;
+}
+
+.menu-dropdown {
+  position: fixed;
+  top: 120px;
+  right: 20px;
+
+  background-color: #1f2a44;
+  border-radius: 10px;
+  padding: 10px;
+
+  min-width: 220px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+
+  z-index: 1000;
+}
+
+.menu-dropdown p {
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.menu-dropdown p:hover {
+  color: #38bdf8;
+}

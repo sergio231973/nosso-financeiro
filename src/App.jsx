@@ -27,6 +27,8 @@ const [lancamentos, setLancamentos] = useState(
 const [valor, setValor] = useState("");
 const [descricao, setDescricao] = useState("");
 const [editando, setEditando] = useState(null);
+const [menuAberto, setMenuAberto] = useState(false);
+
 
   const adicionarReceita = () => {
     if (!descricao || !valor) {
@@ -97,6 +99,41 @@ const editarLancamento = (index) => {
   setEditando(index);
 };
 
+const renomearConta = () => {
+  const novoNome = prompt(
+    "Novo nome da conta:",
+    contaSelecionada.nome
+  );
+
+  if (!novoNome) return;
+
+  const novasContas = [...contas];
+
+  novasContas[contaAtiva].nome = novoNome;
+
+  setContas(novasContas);
+};
+
+const excluirConta = () => {
+  if (contas.length === 1) {
+    alert("Você não pode excluir a última conta!");
+    return;
+  }
+
+  const confirmar = window.confirm(
+    `Deseja excluir a conta "${contaSelecionada.nome}"?`
+  );
+
+  if (!confirmar) return;
+
+  const novasContas = contas.filter(
+    (_, index) => index !== contaAtiva
+  );
+
+  setContas(novasContas);
+  setContaAtiva(0);
+};
+
   const receitas = lancamentos
   .filter((item) => item.tipo === "receita")
   .reduce((total, item) => total + item.valor, 0);
@@ -119,17 +156,41 @@ const editarLancamento = (index) => {
       <div className="topo">
   <h1>🏠 Nosso Financeiro</h1>
 
-  <select
-    value={contaAtiva}
-    onChange={(e) => setContaAtiva(Number(e.target.value))}
-  >
-    {contas.map((conta, index) => (
-      <option key={index} value={index}>
-        {conta.nome}
-      </option>
-    ))}
-  </select>
-  <button
+ <button
+  className="menu-btn"
+  onClick={() => setMenuAberto(!menuAberto)}
+ >
+  ☰ Menu
+ </button>
+ 
+
+  {menuAberto && (
+    <div className="menu-dropdown">
+      <p
+  onClick={() => {
+    const nomes = contas
+      .map((conta, index) => `${index} - ${conta.nome}`)
+      .join("\n");
+
+    const escolha = prompt(
+      `Escolha uma conta:\n\n${nomes}`
+    );
+
+    if (escolha === null) return;
+
+    const indice = Number(escolha);
+
+    if (
+      indice >= 0 &&
+      indice < contas.length
+    ) {
+      setContaAtiva(indice);
+    }
+  }}
+>
+  📁 Trocar Conta
+</p>
+      <p
   onClick={() => {
     const nome = prompt("Nome da nova conta:");
 
@@ -145,7 +206,17 @@ const editarLancamento = (index) => {
   }}
 >
   ➕ Nova Conta
-</button>
+</p>
+
+      <p onClick={renomearConta}>
+  ✏️ Renomear Conta
+</p>
+      <p onClick={excluirConta}>
+        🗑️ Excluir Conta
+     </p>
+      <p>⚙️ Configurações</p>
+    </div>
+  )}
 </div>
 
 <h3>📁 Conta Atual: {contaSelecionada.nome}</h3>
@@ -241,4 +312,3 @@ const editarLancamento = (index) => {
 }
 
 export default App;
-
