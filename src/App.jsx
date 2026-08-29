@@ -8,7 +8,9 @@ function App() {
 const [contas, setContas] = useState([
   {
     nome: "CPF Sergio",
-    lancamentos: []
+    lancamentos: JSON.parse(
+      localStorage.getItem("lancamentos")
+    ) || []
   },
   {
     nome: "Cafeteria El Imperio",
@@ -19,6 +21,8 @@ const [contas, setContas] = useState([
 const [contaAtiva, setContaAtiva] = useState(0);
 
 const contaSelecionada = contas[contaAtiva];
+const lancamentosConta =
+  contaSelecionada.lancamentos;
 
 const [lancamentos, setLancamentos] = useState(
   JSON.parse(localStorage.getItem("lancamentos")) || []
@@ -134,12 +138,12 @@ const excluirConta = () => {
   setContaAtiva(0);
 };
 
-  const receitas = lancamentos
+  const receitas = lancamentosConta
   .filter((item) => item.tipo === "receita")
   .reduce((total, item) => total + item.valor, 0);
 
-  const despesas = lancamentos
-  .filter(item => item.tipo === "despesa")
+  const despesas = lancamentosConta
+  .filter((item) => item.tipo === "despesa")
   .reduce((total, item) => total + item.valor, 0);
 
   const saldo = receitas - despesas;
@@ -190,6 +194,9 @@ const excluirConta = () => {
 >
   📁 Trocar Conta
 </p>
+<p>
+  Conta ativa: {contaSelecionada.nome}
+</p>
       <p
   onClick={() => {
     const nome = prompt("Nome da nova conta:");
@@ -220,6 +227,9 @@ const excluirConta = () => {
 </div>
 
 <h3>📁 Conta Atual: {contaSelecionada.nome}</h3>
+<p>
+ Total de lançamentos: {lancamentosConta.length}
+</p>
       <h2>Bom dia, Sergio! 👋</h2>
 
       <p>Organizando o futuro, juntos ❤️</p>
@@ -279,7 +289,7 @@ const excluirConta = () => {
              <div style={{ marginTop: "20px" }}>
         <h3>Últimos Lançamentos</h3>
 
-        {lancamentos.map((item, index) => (
+        {lancamentosConta.map((item, index) => (
           <div
             key={index}
             style={{
