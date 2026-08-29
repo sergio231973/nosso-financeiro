@@ -23,6 +23,16 @@ const [contaAtiva, setContaAtiva] = useState(0);
 const contaSelecionada = contas[contaAtiva];
 const lancamentosConta =
   contaSelecionada.lancamentos;
+  const atualizarContaAtual = (novosLancamentos) => {
+  const novasContas = [...contas];
+
+  novasContas[contaAtiva] = {
+    ...novasContas[contaAtiva],
+    lancamentos: novosLancamentos,
+  };
+
+  setContas(novasContas);
+};
 
 const [lancamentos, setLancamentos] = useState(
   JSON.parse(localStorage.getItem("lancamentos")) || []
@@ -46,7 +56,10 @@ const [menuAberto, setMenuAberto] = useState(false);
       valor: Number(valor),
     };
 
-    setLancamentos([...lancamentos, novo]);
+    atualizarContaAtual([
+  ...lancamentosConta,
+  novo
+]);
   
     setDescricao("");
     setValor("");
@@ -64,7 +77,10 @@ const [menuAberto, setMenuAberto] = useState(false);
     valor: Number(valor),
   };
 
-    setLancamentos([...lancamentos, novo]);
+    atualizarContaAtual([
+  ...lancamentosConta,
+  novo
+]);
   
 
     setDescricao("");
