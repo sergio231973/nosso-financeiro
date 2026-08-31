@@ -87,15 +87,15 @@ const [menuAberto, setMenuAberto] = useState(false);
     setValor("");
   };
 const excluirLancamento = (index) => {
-  const novaLista = lancamentos.filter(
+  const novaLista = lancamentosConta.filter(
     (_, i) => i !== index
   );
 
-  setLancamentos(novaLista);
+  atualizarContaAtual(novaLista);
 };
 
 const salvarEdicao = () => {
-  const listaAtualizada = [...lancamentos];
+  const listaAtualizada = [...lancamentosConta];
 
   listaAtualizada[editando] = {
     ...listaAtualizada[editando],
@@ -103,7 +103,7 @@ const salvarEdicao = () => {
     valor: Number(valor),
   };
 
-  setLancamentos(listaAtualizada);
+  atualizarContaAtual(listaAtualizada);
 
   setDescricao("");
   setValor("");
@@ -111,7 +111,7 @@ const salvarEdicao = () => {
 };
 
 const editarLancamento = (index) => {
-  const item = lancamentos[index];
+  const item = lancamentosConta[index];
 
   setDescricao(item.descricao);
   setValor(item.valor);
@@ -244,8 +244,25 @@ const excluirConta = () => {
 
 <h3>📁 Conta Atual: {contaSelecionada.nome}</h3>
 <p>
- Total de lançamentos: {lancamentosConta.length}
+ 📊 Total de lançamentos: {lancamentosConta.length}
 </p>
+
+<p>
+ 💰 Receitas: {
+   lancamentosConta.filter(
+     item => item.tipo === "receita"
+   ).length
+ }
+</p>
+
+<p>
+ 🧾 Despesas: {
+   lancamentosConta.filter(
+     item => item.tipo === "despesa"
+   ).length
+ }
+</p>
+
       <h2>Bom dia, Sergio! 👋</h2>
 
       <p>Organizando o futuro, juntos ❤️</p>
