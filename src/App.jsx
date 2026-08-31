@@ -5,18 +5,20 @@ import "./App.css";
 
 function App() {
 
-const [contas, setContas] = useState([
-  {
-    nome: "CPF Sergio",
-    lancamentos: JSON.parse(
-      localStorage.getItem("lancamentos")
-    ) || []
-  },
-  {
-    nome: "Cafeteria El Imperio",
-    lancamentos: []
-  }
-]);
+const [contas, setContas] = useState(
+  JSON.parse(localStorage.getItem("contas")) || [
+    {
+      nome: "CPF Sergio",
+      lancamentos: JSON.parse(
+        localStorage.getItem("lancamentos")
+      ) || []
+    },
+    {
+      nome: "Cafeteria El Imperio",
+      lancamentos: []
+    }
+  ]
+);
 
 const [contaAtiva, setContaAtiva] = useState(0);
 
@@ -166,10 +168,10 @@ const excluirConta = () => {
   
  useEffect(() => {
   localStorage.setItem(
-    "lancamentos",
-    JSON.stringify(lancamentos)
+    "contas",
+    JSON.stringify(contas)
   );
-  }, [lancamentos]);
+}, [contas]);
 
   return (
     <div className="container">
